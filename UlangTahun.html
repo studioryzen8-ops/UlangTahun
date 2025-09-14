@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Ulang Tahun 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    header {
+      padding: 50px 20px;
+      color: white;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    }
+
+    p {
+      font-size: 1.3rem;
+    }
+
+    .btn {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 25px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: white;
+      background: #ff6f61;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover {
+      background: #e74c3c;
+      transform: scale(1.1);
+    }
+
+    /* Balon */
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 60px;
+      height: 80px;
+      background: #ff6f61;
+      border-radius: 50% 50% 45% 45%;
+      animation: float 7s linear infinite;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 50px;
+      background: #333;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-110vh) rotate(15deg); opacity: 0; }
+    }
+
+    /* Popup */
+    .popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: white;
+      color: #333;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      font-size: 1.3rem;
+      transition: transform 0.4s ease;
+      z-index: 100;
+      max-width: 300px;
+    }
+
+    .popup.show {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .close-btn {
+      margin-top: 15px;
+      padding: 8px 15px;
+      font-size: 0.9rem;
+      border: none;
+      background: #ff6f61;
+      color: white;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .close-btn:hover {
+      background: #e74c3c;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎂 Selamat Ulang Tahun! 🎉</h1>
+    <p>Semoga panjang umur, sehat selalu, dan banyak kebahagiaan!</p>
+
+    <!-- Tombol untuk popup -->
+    <button class="btn" onclick="showPopup('popup1','song1')">Ucapan 🎁</button>
+    <button class="btn" onclick="showPopup('popup2','song2')">Kue 🍰</button>
+    <button class="btn" onclick="showPopup('popup3','song3')">Hadiah 🎊</button>
+  </header>
+
+  <!-- Popup 1 -->
+  <div class="popup" id="popup1">
+    🎉 Selamat ulang tahun!  
+    Semoga hidupmu penuh warna dan kebahagiaan ✨
+    <br><button class="close-btn" onclick="closePopup('popup1')">Tutup</button>
+  </div>
+
+  <!-- Popup 2 -->
+  <div class="popup" id="popup2">
+    🎂 Ini kuenyaaa!  
+    Jangan lupa tiup lilinnya sebelum dimakan ya 😋
+    <br><button class="close-btn" onclick="closePopup('popup2')">Tutup</button>
+  </div>
+
+  <!-- Popup 3 -->
+  <div class="popup" id="popup3">
+    🎁 Hadiah untukmu!  
+    Semoga jadi awal yang indah untuk tahun ini 🎇
+    <br><button class="close-btn" onclick="closePopup('popup3')">Tutup</button>
+  </div>
+
+  <!-- Audio -->
+  <audio id="song1" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+  <audio id="song2" src="https://www.soundjay.com/button/beep-07.wav"></audio>
+  <audio id="song3" src="https://www.soundjay.com/human/applause-8.mp3"></audio>
+
+  <script>
+    // Bikin balon random
+    function createBalloon() {
+      const balloon = document.createElement("div");
+      balloon.classList.add("balloon");
+      balloon.style.left = Math.random() * window.innerWidth + "px";
+      balloon.style.background = `hsl(${Math.random() * 360}, 70%, 60%)`;
+      balloon.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+      document.body.appendChild(balloon);
+
+      setTimeout(() => {
+        balloon.remove();
+      }, 10000);
+    }
+    setInterval(createBalloon, 600);
+
+    // Fungsi popup + musik
+    function showPopup(id, soundId) {
+      document.getElementById(id).classList.add("show");
+
+      // pause semua audio dulu
+      document.querySelectorAll("audio").forEach(a => {
+        a.pause();
+        a.currentTime = 0;
+      });
+
+      // play audio sesuai tombol
+      document.getElementById(soundId).play();
+    }
+
+    function closePopup(id) {
+      document.getElementById(id).classList.remove("show");
+      document.querySelectorAll("audio").forEach(a => a.pause());
+    }
+  </script>
+</body>
+</html>
